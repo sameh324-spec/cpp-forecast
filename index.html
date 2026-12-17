@@ -6,6 +6,15 @@
         <meta name="theme-color" content="#4f46e5" />
         <title>حاسبة CPP وتوقعات المبيعات</title>
         <meta name="description" content="احسب أقصى تكلفة أوردر (CPP) وبريك إيفن ROAS، وشوف توقعات الطلب والمخزون." />
+        <link rel="manifest" href="./manifest.webmanifest" />
+        <meta name="application-name" content="حاسبة CPP" />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+        <meta name="apple-mobile-web-app-title" content="حاسبة CPP" />
+        <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+        <link rel="icon" type="image/png" sizes="64x64" href="./favicon-64.png" />
+        <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
       <script type="module">
 (function(){const t=document.createElement("link").relList;if(t&&t.supports&&t.supports("modulepreload"))return;for(const l of document.querySelectorAll('link[rel="modulepreload"]'))r(l);new MutationObserver(l=>{for(const s of l)if(s.type==="childList")for(const o of s.addedNodes)o.tagName==="LINK"&&o.rel==="modulepreload"&&r(o)}).observe(document,{childList:!0,subtree:!0});function n(l){const s={};return l.integrity&&(s.integrity=l.integrity),l.referrerPolicy&&(s.referrerPolicy=l.referrerPolicy),l.crossOrigin==="use-credentials"?s.credentials="include":l.crossOrigin==="anonymous"?s.credentials="omit":s.credentials="same-origin",s}function r(l){if(l.ep)return;l.ep=!0;const s=n(l);fetch(l.href,s)}})();function hd(e){return e&&e.__esModule&&Object.prototype.hasOwnProperty.call(e,"default")?e.default:e}var Qa={exports:{}},Ul={},Ka={exports:{}},W={};/**
  * @license React
@@ -57,5 +66,12 @@ html,body,#root{margin:0;min-height:100%}@font-face{font-family:Cairo;font-style
     </head>
     <body>
         <div id="root"></div>
+        <script>
+          if ("serviceWorker" in navigator) {
+            window.addEventListener("load", function () {
+              navigator.serviceWorker.register("./sw.js").catch(function () {});
+            });
+          }
+        </script>
     </body>
 </html>
